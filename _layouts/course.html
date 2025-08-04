@@ -1,0 +1,54 @@
+---
+layout: default
+---
+
+{% assign data = site.data[page.data_file] %}
+
+<div class="profession">
+  <h1>Ответы на {{ page.cipher }} {{ page.title }}</h1>
+
+  <a href="{{ page.return_url }}" class="return-link">← Назад в раздел</a>
+
+
+  <dl class="def-list">
+    <dt>Раздел тестирования</dt>
+    <dd><a href="/{{ data[0].id }}/">{{ data[0].title }}</a></dd>
+    <dt>Курс Олимпокс</dt>
+    <dd><a href="{{ page.return_url }}">{{ page.product }}</a></dd>
+  </dl>
+
+  <dl class="def-list">
+    <dt>Шифр</dt><dd>{{ page.cipher }}</dd>
+    <dt>Дата актуализации</dt><dd>{{page.updatedAt}}</dd>
+    <dt>Количество вопросов</dt><dd>{{page.countQuestions}}</dd>
+    <dt>Для кого</dt><dd>{{page.forWhom}}</dd>
+  </dl>
+    <blockquote class="note-title">
+      <p>Внимание!</p>
+      <p>
+        Ниже приведен образец файла с ответами на курс тестирования Олимпокс <u>{{ page.cipher }} {{ page.title }} (30 - вопросов).</u> Заказать все ответы на вопросы курса вы можете <a href="https://t.me/flaaim" target="_blank">написав мне в телеграм</a>. Стоимость 350 рублей.
+      </p>  
+    </blockquote>
+
+  </div>
+  <h2>Ответы на вопросы курса</h2>
+
+<div class="code-example">
+  {% for question in page.questions %}
+    <p><b>{{ question.name }}</b></p>
+    {% if question.img %} <img src="{{ question.img }}" alt="{{ question.name }}"> {% endif %}
+    
+    <ul class="task-list">
+      {% for answer in question.answers %}
+      <li class="task-list-item">
+        <input type="checkbox" class="task-list-item-checkbox" disabled="disabled" 
+               {% if answer.right == 1 %}  checked="checked" {% endif %}
+        >
+        {{ answer.name }}
+      </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+</div>
+
+

@@ -1,0 +1,21 @@
+---
+layout: default
+---
+
+
+{% assign products = site.data[page.data_file][0].products %}
+
+{% assign product_id = page.product_id %}
+
+{% assign product = products | where: "id", product_id | first %}
+
+<h1>Ответы на курсы: {{ product.name }}</h1>
+<p>{{ page.description }}</p>
+<ul>
+  {% for course in product.courses %}
+    <li>
+      <a href="{{ page.permalink }}{{ course.slug }}.html">{{ course.cipher}} {{ course.name }}</a>
+    </li>
+  {% endfor %}
+</ul>
+
