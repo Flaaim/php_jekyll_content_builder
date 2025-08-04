@@ -1,0 +1,26 @@
+---
+layout: course
+title: "{{ course.name }}"
+data_file: "{{ part.file }}"
+description: "Ответы на курс {{ course.cipher }} {{ course.name }}. Дата акутализации ответов {{ course.updatedAt }}г. В формате word."
+
+cipher: "{{ course.cipher }}"
+updatedAt: "{{ course.updatedAt }}"
+forWhom: "{{ course.forWhom }}"
+countQuestions: "{{ course.countQuestions }}"
+
+permalink: /{{ part.id }}/{{ product.id }}/{{ course.slug }}.html
+return_url: /{{ part.id }}/{{ product.id }}/
+nav_exclude: true
+product: "{{ product.name }}"
+questions:
+{% for question in course.questions %}
+    - name: {{ question.name }}
+      img: {{ question.img }}
+      answers:
+{% for answer in question.answers %}
+        - name: {{ answer.name }}
+          right: {{ answer.right }}
+{% endfor %}
+{% endfor %}
+---
