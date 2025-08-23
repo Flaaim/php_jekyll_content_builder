@@ -6,7 +6,7 @@ class Data
 {
     public static function getPath(): string
     {
-        return dirname(__DIR__, 2).'/_data/';
+        return dirname(__DIR__, 2) . '/_data/';
     }
     public function get(string $file): string
     {
