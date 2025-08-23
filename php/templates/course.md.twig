@@ -1,6 +1,6 @@
 ---
 layout: course
-title: "{{ course.name }}"
+title: Ответы "{{ course.cipher }} {{ course.name }}"
 data_file: "{{ part.file }}"
 description: "Ответы на курс {{ course.cipher }} {{ course.name }}. Дата акутализации ответов {{ course.updatedAt }}г. В формате word."
 
@@ -20,6 +20,7 @@ questions:
       answers:
 {% for answer in question.answers %}
         - name: {{ answer.name }}
+          img: {{ answer.img }}
           right: {{ answer.right }}
 {% endfor %}
 {% endfor %}

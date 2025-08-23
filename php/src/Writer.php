@@ -24,10 +24,11 @@ class Writer implements IWriter
         $this->dir = $dir;
         $this->extension = $extension;
     }
-
     public function render(): void
     {
-        $this->dir->makeDir();
+        if(!$this->dir->isDirInit()){
+            $this->dir->init();
+        }
         $partPath = $this->renderPart();
         foreach ($this->part->getProducts() as $product) {
             $productPath = $this->renderProducts($partPath, $product);

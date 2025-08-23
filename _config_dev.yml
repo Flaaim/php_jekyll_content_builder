@@ -57,3 +57,6 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - Makefile
+
+
+favicon_ico: "/assets/images/favicon.ico"

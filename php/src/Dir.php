@@ -16,7 +16,8 @@ class Dir
     public function makeDir(string $slug = '', string $path = null): string
     {
         $fullPath = $this->getFullPath($slug, $path);
-        if(is_dir($fullPath)){
+
+        if(is_dir($fullPath) ){
             $this->deleteDirectory($fullPath);
         }
         $result = mkdir($fullPath);
@@ -24,6 +25,19 @@ class Dir
             throw new \DomainException("Unable to create directory $fullPath");
         }
         return $fullPath;
+    }
+    public function init(): string
+    {
+        $fullPath = self::getDir().'/';
+        $result = mkdir($fullPath);
+        if($result === false){
+            throw new \DomainException("Unable to create directory $fullPath");
+        }
+        return $fullPath;
+    }
+    public function isDirInit(): bool
+    {
+        return is_dir(self::getDir().'/');
     }
     public function deleteDirectory(string $dir): bool
     {
