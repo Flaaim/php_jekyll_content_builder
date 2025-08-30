@@ -8,7 +8,7 @@ use RecursiveIteratorIterator;
 
 class Dir
 {
-    private const BASE_DIR = '/parts';
+    private const BASE_DIR = '/jekyll/parts';
     public static function getDir(): string
     {
         return dirname(__DIR__, 2).self::BASE_DIR;
