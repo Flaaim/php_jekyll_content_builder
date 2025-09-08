@@ -1,4 +1,5 @@
 init: jekyll-up
+build: jekyll-build
 
 jekyll-up:
 	cd ${PWD}/jekyll && bundle exec jekyll serve
