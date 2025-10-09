@@ -21,12 +21,15 @@ $(document).ready(function(){
     }
 
     if(shouldShowPopup()){
-        $.magnificPopup.open({
-            items: {
-                src: '#small-dialog',
-                type: 'inline'
-            }
-        })
+          $.magnificPopup.open({
+              items: {
+                  src: '#small-dialog',
+                  type: 'inline'
+              },
+              closeOnBgClick: false,
+              closeOnContentClick: false,
+              enableEscapeKey: false,
+          })
         setPopupShown();
     }
 
