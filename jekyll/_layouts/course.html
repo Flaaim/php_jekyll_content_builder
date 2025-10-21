@@ -23,12 +23,28 @@ layout: default
     <dt>Количество вопросов</dt><dd>{{page.countQuestions}}</dd>
     <dt>Для кого</dt><dd>{{page.forWhom}}</dd>
   </dl>
-    <blockquote class="note-title">
-      <p>Внимание!</p>
-      <p>
-        Ниже приведен образец файла с ответами на курс тестирования Олимпокс <u>{{ page.cipher }} {{ page.title }}.</u> Заказать все ответы на вопросы курса вы можете написав мне <a href="https://t.me/flaaim" target="_blank">в Телеграм</a> или <a href="https://wa.me/79141555853" target="_blank">Whatsapp</a>.
-      </p>  
-    </blockquote>
+  {% if page.ticket_id %}
+  <blockquote class="note-new-title" style="display:none">
+    <p>Получить ответы на курс {{ page.cipher }} на электронную почту</p>
+  <dl class="def-list">
+    <dt>Стоимость</dt><dd>350 рублей</dd>
+    <dt>Формат файла</dt><dd>Word</dd>
+  </dl>
+    <div class="payment">
+      <form id="payment-form">
+        <input type="email" name="email" class="my-input" placeholder="Ваш email" required><input type="hidden" name="ticketId" value="">
+        <button type="submit" class="btn">Получить</button>
+      </form>
+      <sup>Приобретая образцы документов вы соглашаетесь с <a href="/terms">условиями использования</a></sup>
+    </div>
+  </blockquote>
+  {% endif %}
+  <blockquote class="note-title">
+    <p>Внимание!</p>
+    <p>
+      Ниже приведен образец файла с ответами на курс тестирования Олимпокс <u>{{ page.cipher }} {{ page.title }}.</u> Заказать все ответы на вопросы курса вы можете написав мне <a href="https://t.me/flaaim" target="_blank">в Телеграм</a> или <a href="https://wa.me/79141555853" target="_blank">Whatsapp</a>.
+    </p>  
+  </blockquote>
 
   </div>
   <h2>Ответы на вопросы курса</h2>
