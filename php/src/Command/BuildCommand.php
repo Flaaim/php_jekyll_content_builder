@@ -64,7 +64,8 @@ class BuildCommand extends Command
                               $course['updatedAt'],
                               $course['forWhom'],
                               $course['countQuestions'],
-                              $course['questions']
+                              $course['questions'],
+                              $course['ticket_id'] ?? null,
                           );
                       }, $product['courses'])
                   )

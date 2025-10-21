@@ -11,6 +11,7 @@ class Course
     public string $forWhom;
     public string $countQuestions;
     public array $questions;
+    public ?string $ticket_id;
 
     public function __construct(
       string $name,
@@ -19,7 +20,8 @@ class Course
       string $updatedAt,
       string $forWhom,
       string $countQuestions,
-      array $questions
+      array $questions,
+      ?string $ticket_id
     )
     {
         $this->name = $name;
@@ -29,5 +31,6 @@ class Course
         $this->forWhom = $forWhom;
         $this->countQuestions = $countQuestions;
         $this->questions = $questions;
+        $this->ticket_id = $ticket_id;
     }
 }
