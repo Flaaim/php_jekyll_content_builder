@@ -12,6 +12,7 @@ ticket_id: "{{ course.ticket_id }}"
 permalink: /{{ part.id }}/{{ product.id }}/{{ course.slug }}.html
 return_url: /{{ part.id }}/{{ product.id }}/
 nav_exclude: true
+custom_scripts: "assets/js/process-payment.js"
 product: "{{ product.name }}"
 questions:
 {% for question in course.questions %}
