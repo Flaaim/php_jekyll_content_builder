@@ -67,3 +67,27 @@ blockquote.note-title > p:first-child {
   color: #999;
   opacity: 1;
 }
+
+.label {
+  display: inline-block;
+  padding: 0.16em 0.56em;
+  margin-right: 0.5rem;
+  margin-left: 0.5rem;
+  color: #fff;
+  text-transform: uppercase;
+  vertical-align: middle;
+  background-color: #2869e6;
+  border-radius: 12px;
+}
+.label-purple {
+  background-color: #5e41d0;
+}
+.note {
+
+  border-left: 4px solid #1967d2;
+  padding: 0.5rem 1rem;
+  margin: 1rem 0;
+}
+.note p {
+  margin: 0.5rem 0;
+}
