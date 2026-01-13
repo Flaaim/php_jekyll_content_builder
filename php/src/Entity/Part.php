@@ -2,34 +2,64 @@
 
 namespace App\Entity;
 
+
 use ArrayObject;
 
-class Part
+class Part implements Entity
 {
-    public string $id;
-    public string $title;
-    public string $description;
-    public string $file;
-
-    public ArrayObject $products;
-
+    private ArrayObject $areas;
     public function __construct(
-        string $id,
-        string $title,
-        string $description,
-        string $file,
-        ArrayObject $products
+        private string $id,
+        private string $name,
+        private string $description,
+        private string $file,
     )
     {
-        $this->id = $id;
-        $this->title = $title;
-        $this->description = $description;
-        $this->file = $file;
-        $this->products = $products;
+        $this->areas = new ArrayObject();
     }
-    public function getProducts(): ArrayObject
+    public function getId(): string
     {
-        return $this->products;
+        return $this->id;
+    }
+    public function getName(): string
+    {
+        return $this->name;
+    }
+    public function getDescription(): string
+    {
+        return $this->description;
+    }
+    public function getFile(): string
+    {
+        return $this->file;
+    }
+    public function getAreas(): ArrayObject
+    {
+        return $this->areas;
+    }
+    public static function fromArray(array $data): self
+    {
+        $part = new self(
+          $data['id'],
+          $data['name'],
+          $data['description'],
+          $data['file'],
+        );
+
+        if(!empty($data['areas'])) {
+            foreach($data['areas'] as $area) {
+                $area = Area::fromArray($area);
+                $part->areas->append($area);
+
+                $area->setPart($part);
+            }
+        }
+
+        return $part;
     }
 
+    public function getParent(): ?self
+    {
+        return null;
+    }
 }

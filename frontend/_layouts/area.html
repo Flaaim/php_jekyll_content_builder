@@ -1,0 +1,19 @@
+---
+layout: default
+---
+
+{% assign areas = site.data[page.data_file][0].areas %}
+
+{% assign area_id = page.id %}
+
+{% assign area = areas | where: "id", area_id | first %}
+
+<h1>Ответы на: {{ area.name }}</h1>
+<p>{{ page.description }}</p>
+<ul>
+  {% for course in area.courses %}
+  <li>
+    <a href="{{ course.id }}.html">{{ course.name }}</a>
+  </li>
+  {% endfor %}
+</ul>

@@ -1,28 +1,29 @@
 ---
 layout: course
-title: Ответы "{{ course.cipher }} {{ course.name }}"
+title: {{ course.name }}
 data_file: "{{ part.file }}"
-description: "Ответы на курс {{ course.cipher }} {{ course.name }}. Дата актуализации ответов {{ course.updatedAt }}г. В формате word."
-
+description: "Ответы на курс {{ course.cipher }} {{ course.name }}. Дата актуализации ответов {{ course.updatedAt }}г. В формате Word/Pdf."
+approved: "{{ course.approved }}"
 cipher: "{{ course.cipher }}"
 updatedAt: "{{ course.updatedAt }}"
 forWhom: "{{ course.forWhom }}"
-countQuestions: "{{ course.countQuestions }}"
-ticket_id: "{{ course.ticket_id }}"
-permalink: /{{ part.id }}/{{ product.id }}/{{ course.slug }}.html
-return_url: /{{ part.id }}/{{ product.id }}/
+countQuestions:
+permalink: /{{ part.id }}/{{ area.id }}/{{ course.id }}.html
+return_url: /{{ part.id }}/{{ area.id }}
 nav_exclude: true
+ticket_id: "{{ course.ticket_id }}"
+format: {{ course.getFormat() }}
 custom_scripts: "assets/js/process-payment.js"
 product: "{{ product.name }}"
+price: {{ course.price }}
 questions:
 {% for question in course.questions %}
-    - name: {{ question.name }}
-      img: {{ question.img }}
+    - id: '{{ question.id }}'
+      name: '{{ question.name }}'
       answers:
 {% for answer in question.answers %}
-        - name: {{ answer.name }}
-          img: {{ answer.img }}
-          right: {{ answer.right }}
+        - name: '{{ answer.name }}'
+          right: '{{ answer.right }}'
 {% endfor %}
 {% endfor %}
 ---

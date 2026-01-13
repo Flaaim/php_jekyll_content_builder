@@ -2,34 +2,26 @@
 
 namespace App\Command;
 
-use App\Data;
-use App\Dir;
+use App\Entity\Area;
 use App\Entity\Course;
-use App\Entity\Extensions\Md;
-use App\Entity\Part;
-use App\Entity\Product;
-use App\Template;
-use App\Writer;
-use ArrayObject;
+use App\Service\DataReceiver\DataYamlReceiver;
+use App\Service\EntityBuilder\EntityBuilder;
+use App\Service\Factory\Factory;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\Yaml\Yaml;
-use Twig\Environment;
+
 
 class BuildCommand extends Command
 {
-    private Data $data;
-    private Template $template;
-    private Environment $twig;
-
-    public function __construct(Data $data, Environment $twig, Template $template)
+    public function __construct(
+        private DataYamlReceiver $data,
+        private EntityBuilder $builder,
+        private Factory $factory,
+    )
     {
         parent::__construct();
-        $this->data = $data;
-        $this->template = $template;
-        $this->twig = $twig;
     }
   protected function configure(): void
   {
@@ -43,47 +35,19 @@ class BuildCommand extends Command
   {
     $name = $input->getArgument('file');
 
-    $file = $this->data->get($name);
-    $content = $this->data->read($file);
-    $parseData = Yaml::parse($content);
+    $data = $this->data->getData($name);
+    $part = $this->builder->buildPart($data[0]);
 
+    $this->factory->create('part', $part);
 
-    $products = new ArrayObject(
-      array_map(
-          function ($product) {
-              return new Product(
-                  $product['name'],
-                  $product['description'],
-                  $product['id'],
-                  new ArrayObject(
-                      array_map(function ($course) {
-                          return new Course(
-                              $course['name'],
-                              $course['slug'],
-                              $course['cipher'],
-                              $course['updatedAt'],
-                              $course['forWhom'],
-                              $course['countQuestions'],
-                              $course['questions'],
-                              $course['ticket_id'] ?? null,
-                          );
-                      }, $product['courses'])
-                  )
-              );
-          }, $parseData[0]['products']
-      )
-    );
-
-    $part = new Part(
-      $parseData[0]['id'],
-      $parseData[0]['title'],
-      $parseData[0]['description'],
-      $parseData[0]['file'],
-      $products
-    );
-    $writer = new Writer($part, $this->twig, $this->template, new Dir(), new Md());
-    $writer->render();
-    $output->writeln("<info>Building file $name</info>");
+    foreach ($part->getAreas()->getArrayCopy() as $area) {
+        /** @var Area $area */
+        $this->factory->create('area', $area);
+        /** @var Course $course */
+        foreach ($area->getCourses()->getArrayCopy() as $course) {
+            $this->factory->create('course', $course);
+        }
+    }
     return Command::SUCCESS;
   }
 }

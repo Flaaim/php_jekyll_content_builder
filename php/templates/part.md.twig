@@ -1,8 +1,8 @@
 ---
 layout: part
-title: {{ part.title }}
-description: {{ part.description }}
-data_file: {{ part.file }}
-permalink: /{{ part.id }}/
+title: {{ part.getName() }}
+description: {{ part.getDescription() }}
+data_file: {{ part.getFile() }}
+permalink: /{{ part.getId() }}/
 nav_order: 1
 ---
