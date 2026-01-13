@@ -6,31 +6,21 @@ use FilesystemIterator;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 
-class Directory
+class Directory implements IDirectory
 {
-    private string $partDirectory;
-    public function __construct(
-        private string $path
-    )
+    public function create(string $path, string $id): string
     {
-
-    }
-    public function getPath(): string
-    {
-        return $this->path;
-    }
-
-    public function createDirectory(string $path): void
-    {
-        if(is_dir($path)){
-            $this->deleteDirectory($path);
+        $fullPath = $path . DIRECTORY_SEPARATOR . $id;
+        if(is_dir($fullPath)){
+            $this->delete($fullPath);
         }
-        $result = mkdir($path);
+        $result = mkdir($fullPath);
         if($result === false){
-            throw new \DomainException("Unable to create directory $path");
+            throw new \DomainException("Unable to create directory $fullPath");
         }
+        return $fullPath;
     }
-    private function deleteDirectory(string $path): void
+    public function delete(string $path): void
     {
         $it = new RecursiveDirectoryIterator($path, FilesystemIterator::SKIP_DOTS);
         $files = new RecursiveIteratorIterator($it,

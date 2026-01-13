@@ -12,12 +12,11 @@ class Factory
     {
         $this->creators = $creators;
     }
-    public function create(string $name, Entity $entity): void
+    public function create(string $name, Entity $entity, string $path): string
     {
         foreach ($this->creators as $creator){
             if($creator->supports($name)){
-                $creator->create($name, $entity);
-                return;
+                return $creator->create($name, $entity, $path);
             }
         }
         throw new \DomainException('Creator service cannot be created');

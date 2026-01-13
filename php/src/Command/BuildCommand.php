@@ -19,6 +19,7 @@ class BuildCommand extends Command
         private DataYamlReceiver $data,
         private EntityBuilder $builder,
         private Factory $factory,
+        private string $rootFolder,
     )
     {
         parent::__construct();
@@ -38,14 +39,15 @@ class BuildCommand extends Command
     $data = $this->data->getData($name);
     $part = $this->builder->buildPart($data[0]);
 
-    $this->factory->create('part', $part);
+    $partPath = $this->factory->create('part', $part, $this->rootFolder);
 
     foreach ($part->getAreas()->getArrayCopy() as $area) {
         /** @var Area $area */
-        $this->factory->create('area', $area);
+        $areaPath = $this->factory->create('area', $area, $partPath);
         /** @var Course $course */
+
         foreach ($area->getCourses()->getArrayCopy() as $course) {
-            $this->factory->create('course', $course);
+            $this->factory->create('course', $course, $areaPath);
         }
     }
     return Command::SUCCESS;
