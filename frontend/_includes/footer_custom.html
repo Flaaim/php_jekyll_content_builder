@@ -1,0 +1,14 @@
+<p>
+  <sup>
+    <span id="admin-info">Григорьев Александр Иванович, ИНН 272497691420, flaeim@gmail.com</span>
+  </sup>
+</p>
+<script src="{{ '/assets/js/custom-search.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/libs/jquery-3.7.1.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/libs/jquery.magnific-popup.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+{% if page.custom_scripts %}
+{% for script in page.custom_scripts %}
+<script src="{{ script | relative_url }}"></script>
+{% endfor %}
+{% endif %}
