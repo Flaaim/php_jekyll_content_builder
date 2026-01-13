@@ -1,0 +1,9 @@
+---
+layout: area
+id: {{ area.getId() }}
+title: {{ area.getName() }}
+data_file: "{{ part.getFile() }}"
+description: {{ area.getDescription() }}
+permalink: /{{ part.getId() }}/{{ area.getId() }}
+parent: "{{ part.getName() }}"
+---
