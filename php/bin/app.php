@@ -21,6 +21,7 @@ use Twig\Loader\FilesystemLoader;
 
 $application = new Application();
 $loader = new FilesystemLoader(dirname(__DIR__, 1) . '/templates');
+$config = require __DIR__ . '/../config/config.php';
 
 $builder = new EntityBuilder();
 
@@ -34,21 +35,21 @@ $renderer = new MdRenderer(
     ]
 ));
 
-$writer = new Writer(
-    new \App\Service\Factory\Directory\Directory(__DIR__. '/../../frontend/entity'),
-);
+$writer = new Writer();
 
+$directory = new \App\Service\Factory\Directory\Directory();
 
 $factory = new Factory([
-    new PartCreator($renderer, $writer),
-    new AreaCreator($renderer, $writer),
-    new CourseCreator($renderer, $writer),
+    new PartCreator($renderer, $writer, $directory),
+    new AreaCreator($renderer, $writer, $directory),
+    new CourseCreator($renderer, $writer, $directory),
 ]);
 
 $application->add(new BuildCommand(
     new DataYamlReceiver(__DIR__ . '/../../frontend/_data'),
     $builder,
     $factory,
+    $config['root_folder']
 ));
 
 $application->run();
