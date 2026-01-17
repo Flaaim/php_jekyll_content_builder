@@ -15,6 +15,7 @@
         "vimeo/psalm": "^5.26"
     },
     "scripts": {
-      "app": "php bin/app.php --ansi"
+      "app": "php bin/app.php --ansi",
+      "psalm": "php ./vendor/bin/psalm"
     }
 }

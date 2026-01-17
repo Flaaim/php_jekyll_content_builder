@@ -8,4 +8,8 @@ jekyll-build:
 	cd ${PWD}/frontend && bundle exec jekyll build _config_dev.yml, _config.yml
 
 php-build:
-	cd ${PWD}/php && composer app build industrial.yaml
+	cd ${PWD}/php && composer app build industrial.yaml && \
+	composer app build energy.yaml
+
+analyze:
+	cd ${PWD}/php && composer psalm
