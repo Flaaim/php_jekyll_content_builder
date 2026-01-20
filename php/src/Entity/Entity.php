@@ -11,7 +11,6 @@ interface Entity
     public const AREA = 'area';
     public const COURSE = 'course';
     public static function create(array $data): Entity;
-    public function getId(): string;
     public function getParent(): ?self;
     public function getChildren(): ?ArrayObject;
 

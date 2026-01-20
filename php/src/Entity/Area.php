@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use ArrayObject;
+use Webmozart\Assert\Assert;
 
 class Area implements Entity
 {
@@ -30,6 +31,7 @@ class Area implements Entity
     }
     public static function create(array $data): self
     {
+        Assert::notEmpty($data, 'Area data should not be empty.');
         $area = new self(
             $data['name'],
             $data['description'],

@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use ArrayObject;
+use Webmozart\Assert\Assert;
 
 class Course implements Entity
 {
@@ -12,7 +13,7 @@ class Course implements Entity
         private string $cipher,
         private string $updatedAt,
         private string $forWhom,
-        private string $price,
+        private float  $price,
         private string $ticket_id,
         private string $approved,
         private string $format,
@@ -27,9 +28,45 @@ class Course implements Entity
     {
         return $this->id;
     }
-
+    public function getName(): string
+    {
+        return $this->name;
+    }
+    public function getCipher(): string
+    {
+        return $this->cipher;
+    }
+    public function getForWhom(): string
+    {
+        return $this->forWhom;
+    }
+    public function getPrice(): float
+    {
+        return $this->price;
+    }
+    public function getTicketId(): string
+    {
+        return $this->ticket_id;
+    }
+    public function getApproved(): string
+    {
+        return $this->approved;
+    }
+    public function getFormat(): string
+    {
+        return $this->format;
+    }
+    public function getCountQuestions(): int
+    {
+        return $this->countQuestions;
+    }
+    public function getUpdatedAt(): string
+    {
+        return $this->updatedAt;
+    }
     public static function create(array $data): self
     {
+        Assert::notEmpty($data, 'Course data should not be empty.');
         return new self(
             $data['name'],
             $data['id'],
@@ -44,12 +81,10 @@ class Course implements Entity
             new ArrayObject($data['questions']),
         );
     }
-
     public function setArea(Area $area): void
     {
         $this->area = $area;
     }
-
     public function getParent(): ?Entity
     {
        return $this->area;
@@ -58,4 +93,6 @@ class Course implements Entity
     {
         return $this->questions;
     }
+
+
 }

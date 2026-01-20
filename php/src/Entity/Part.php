@@ -4,6 +4,7 @@ namespace App\Entity;
 
 
 use ArrayObject;
+use Webmozart\Assert\Assert;
 
 class Part implements Entity
 {
@@ -35,6 +36,7 @@ class Part implements Entity
     }
     public static function create(array $data): self
     {
+        Assert::notEmpty($data, 'Part data should not be empty.');
         $part = new self(
           $data['id'],
           $data['name'],
