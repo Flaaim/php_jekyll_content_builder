@@ -3,7 +3,8 @@
         "symfony/yaml": "^6.4",
         "league/commonmark": "^2.7",
         "twig/twig": "^3.21",
-        "symfony/console": "^6.4"
+        "symfony/console": "^6.4",
+        "webmozart/assert": "^1.12"
     },
     "autoload": {
         "psr-4": {
