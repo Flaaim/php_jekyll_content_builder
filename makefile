@@ -1,6 +1,7 @@
 init: jekyll-up
 build: php-build jekyll-build
 
+
 jekyll-up:
 	cd ${PWD}/frontend && bundle exec jekyll serve
 
@@ -13,3 +14,6 @@ php-build:
 
 analyze:
 	cd ${PWD}/php && composer psalm
+
+test:
+	cd ${PWD}/php && composer test

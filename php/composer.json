@@ -18,6 +18,7 @@
     },
     "scripts": {
       "app": "php bin/app.php --ansi",
-      "psalm": "php ./vendor/bin/psalm"
+      "psalm": "php ./vendor/bin/psalm",
+      "test": "php ./vendor/bin/phpunit --colors=always"
     }
 }
