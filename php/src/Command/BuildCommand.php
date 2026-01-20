@@ -4,9 +4,11 @@ namespace App\Command;
 
 use App\Entity\Area;
 use App\Entity\Course;
+use App\Entity\Part;
 use App\Service\DataReceiver\DataYamlReceiver;
 use App\Service\EntityBuilder\EntityBuilder;
 use App\Service\Factory\Factory;
+use App\Service\JekyllEntityTreeBuilder;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -17,9 +19,7 @@ class BuildCommand extends Command
 {
     public function __construct(
         private DataYamlReceiver $data,
-        private EntityBuilder $builder,
-        private Factory $factory,
-        private string $rootFolder,
+        private JekyllEntityTreeBuilder $treeBuilder,
     )
     {
         parent::__construct();
@@ -37,19 +37,10 @@ class BuildCommand extends Command
     $name = $input->getArgument('file');
 
     $data = $this->data->getData($name);
-    $part = $this->builder->buildPart($data[0]);
+    $part = Part::create($data[0]);
 
-    $partPath = $this->factory->create('part', $part, $this->rootFolder);
+    $this->treeBuilder->build($part);
 
-    foreach ($part->getAreas()->getArrayCopy() as $area) {
-        /** @var Area $area */
-        $areaPath = $this->factory->create('area', $area, $partPath);
-        /** @var Course $course */
-
-        foreach ($area->getCourses()->getArrayCopy() as $course) {
-            $this->factory->create('course', $course, $areaPath);
-        }
-    }
     return Command::SUCCESS;
   }
 }

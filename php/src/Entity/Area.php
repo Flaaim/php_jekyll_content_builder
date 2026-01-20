@@ -7,7 +7,7 @@ use ArrayObject;
 class Area implements Entity
 {
     private ArrayObject $courses;
-    public function __construct(
+    private function __construct(
         private string $name,
         private string $description,
         private string $id,
@@ -28,15 +28,7 @@ class Area implements Entity
     {
         return $this->description;
     }
-    public function getPart(): ?Part
-    {
-        return $this->part;
-    }
-    public function getCourses(): ArrayObject
-    {
-        return $this->courses;
-    }
-    public static function fromArray(array $data): self
+    public static function create(array $data): self
     {
         $area = new self(
             $data['name'],
@@ -46,7 +38,7 @@ class Area implements Entity
 
         if(!empty($data['courses'])) {
             foreach($data['courses'] as $course) {
-                $course = Course::fromArray($course);
+                $course = Course::create($course);
                 $area->courses->append($course);
 
                 $course->setArea($area);
@@ -62,5 +54,10 @@ class Area implements Entity
     public function getParent(): ?Entity
     {
         return $this->part;
+    }
+
+    public function getChildren(): ?ArrayObject
+    {
+        return $this->courses;
     }
 }

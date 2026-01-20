@@ -15,16 +15,16 @@ class AreaCreator implements Creator
         private Directory $directory
     ){}
 
-    public function create($name, Entity $entity, string $path): string
+    public function create(string $name, Entity $entity, string $path): string
     {
-        $areaContent = $this->renderer->render('area', ['area' => $entity, 'part' => $entity->getParent()]);
+        $areaContent = $this->renderer->render(Entity::AREA, [Entity::AREA => $entity, Entity::PART => $entity->getParent()]);
         $areaPath = $this->directory->create($path, $entity->getId());
         $this->writer->write($areaPath, $areaContent);
         return $areaPath;
     }
 
-    public function supports($name): bool
+    public function supports(string $name): bool
     {
-        return $name === 'area';
+        return $name === Entity::AREA;
     }
 }

@@ -2,9 +2,11 @@
 
 namespace App\Entity;
 
+use ArrayObject;
+
 class Course implements Entity
 {
-    public function __construct(
+    private function __construct(
         private string $name,
         private string $id,
         private string $cipher,
@@ -13,56 +15,33 @@ class Course implements Entity
         private string $price,
         private string $ticket_id,
         private string $approved,
+        private string $format,
+        private int $countQuestions,
+        private ArrayObject $questions,
         private ?Area $area = null,
-    ){}
+    ){
+
+    }
 
     public function getId(): string
     {
         return $this->id;
     }
-    public function getName(): string
-    {
-        return $this->name;
-    }
-    public function getCipher(): string
-    {
-        return $this->cipher;
-    }
-    public function getUpdatedAt(): string
-    {
-        return $this->updatedAt;
-    }
-    public function getForWhom(): string
-    {
-        return $this->forWhom;
-    }
-    public function getPrice(): string
-    {
-        return $this->price;
-    }
-    public function getTicketId(): string
-    {
-        return $this->ticket_id;
-    }
-    public function getApproved(): string
-    {
-        return $this->approved;
-    }
-    public function getArea(): ?Area
-    {
-        return $this->area;
-    }
-    public static function fromArray(array $data): self
+
+    public static function create(array $data): self
     {
         return new self(
-          $data['name'],
-          $data['id'],
-          $data['cipher'],
-          $data['updatedAt'],
-          $data['forWhom'],
-          $data['price'],
-          $data['ticket_id'],
-          $data['approved'],
+            $data['name'],
+            $data['id'],
+            $data['cipher'],
+            $data['updatedAt'],
+            $data['forWhom'],
+            $data['price'],
+            $data['ticket_id'],
+            $data['approved'],
+            $data['format'],
+            $data['countQuestions'],
+            new ArrayObject($data['questions']),
         );
     }
 
@@ -74,5 +53,9 @@ class Course implements Entity
     public function getParent(): ?Entity
     {
        return $this->area;
+    }
+    public function getChildren(): ?ArrayObject
+    {
+        return $this->questions;
     }
 }

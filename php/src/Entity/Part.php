@@ -8,7 +8,7 @@ use ArrayObject;
 class Part implements Entity
 {
     private ArrayObject $areas;
-    public function __construct(
+    private function __construct(
         private string $id,
         private string $name,
         private string $description,
@@ -33,11 +33,7 @@ class Part implements Entity
     {
         return $this->file;
     }
-    public function getAreas(): ArrayObject
-    {
-        return $this->areas;
-    }
-    public static function fromArray(array $data): self
+    public static function create(array $data): self
     {
         $part = new self(
           $data['id'],
@@ -48,9 +44,8 @@ class Part implements Entity
 
         if(!empty($data['areas'])) {
             foreach($data['areas'] as $area) {
-                $area = Area::fromArray($area);
+                $area = Area::create($area);
                 $part->areas->append($area);
-
                 $area->setPart($part);
             }
         }
@@ -58,8 +53,13 @@ class Part implements Entity
         return $part;
     }
 
-    public function getParent(): ?self
+    public function getParent(): ?Entity
     {
         return null;
+    }
+
+    public function getChildren(): ?ArrayObject
+    {
+        return $this->areas;
     }
 }

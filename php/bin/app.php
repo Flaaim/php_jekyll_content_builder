@@ -14,6 +14,7 @@ use App\Service\Factory\Factory;
 use App\Service\Factory\PartCreator;
 use App\Service\Factory\Renderer\MdRenderer;
 use App\Service\Factory\Writer\Writer;
+use App\Service\JekyllEntityTreeBuilder;
 use App\Template;
 use Symfony\Component\Console\Application;
 use Twig\Environment;
@@ -22,8 +23,6 @@ use Twig\Loader\FilesystemLoader;
 $application = new Application();
 $loader = new FilesystemLoader(dirname(__DIR__, 1) . '/templates');
 $config = require __DIR__ . '/../config/config.php';
-
-$builder = new EntityBuilder();
 
 $renderer = new MdRenderer(
     new Environment($loader),
@@ -47,9 +46,7 @@ $factory = new Factory([
 
 $application->add(new BuildCommand(
     new DataYamlReceiver(__DIR__ . '/../../frontend/_data'),
-    $builder,
-    $factory,
-    $config['root_folder']
+    new JekyllEntityTreeBuilder($factory, $config['root_folder']),
 ));
 
 $application->run();
