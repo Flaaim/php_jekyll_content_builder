@@ -3,5 +3,6 @@
 declare(strict_types=1);
 
 return [
-  'root_folder' => __DIR__ . '/../../frontend/entity',
+    'entity_folder' => __DIR__ . '/../../frontend/entity',
+    'data_root_folder' => __DIR__ . '/../../frontend/_data',
 ];

@@ -2,8 +2,6 @@
 
 namespace App\Command;
 
-use App\Entity\Area;
-use App\Entity\Course;
 use App\Entity\Part;
 use App\Service\DataReceiver\DataYamlReceiver;
 use App\Service\JekyllEntityTreeBuilderInterface;
@@ -35,7 +33,10 @@ class BuildCommand extends Command
   {
     $name = $input->getArgument('file');
 
-    $data = $this->data->getData($name);
+    $path = $this->data_root_folder . DIRECTORY_SEPARATOR . $name;
+
+    $data = $this->data->getData($path);
+
     $part = Part::create($data[0]);
 
     $this->treeBuilder->build($part);
