@@ -6,9 +6,7 @@ use App\Entity\Area;
 use App\Entity\Course;
 use App\Entity\Part;
 use App\Service\DataReceiver\DataYamlReceiver;
-use App\Service\EntityBuilder\EntityBuilder;
-use App\Service\Factory\Factory;
-use App\Service\JekyllEntityTreeBuilder;
+use App\Service\JekyllEntityTreeBuilderInterface;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -18,8 +16,9 @@ use Symfony\Component\Console\Output\OutputInterface;
 class BuildCommand extends Command
 {
     public function __construct(
-        private DataYamlReceiver $data,
-        private JekyllEntityTreeBuilder $treeBuilder,
+        private DataYamlReceiver                 $data,
+        private JekyllEntityTreeBuilderInterface $treeBuilder,
+        private string                           $data_root_folder,
     )
     {
         parent::__construct();

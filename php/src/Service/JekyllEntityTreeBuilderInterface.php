@@ -3,9 +3,10 @@
 namespace App\Service;
 
 use App\Entity\Entity;
+use App\Entity\EntityType;
 use App\Service\Factory\Factory;
 
-class JekyllEntityTreeBuilder implements InterfaceEntityTreeBuilder
+class JekyllEntityTreeBuilderInterface implements EntityTreeBuilderInterface
 {
     public function __construct(
         private Factory $factory,
@@ -15,12 +16,12 @@ class JekyllEntityTreeBuilder implements InterfaceEntityTreeBuilder
     }
     public function build(Entity $entity): void
     {
-        $path = $this->factory->create(Entity::PART, $entity, $this->rootFolder);
+        $path = $this->factory->create(EntityType::PART, $entity, $this->rootFolder);
         foreach ($entity->getChildren()->getArrayCopy() as $area) {
-            $areaPath = $this->factory->create(Entity::AREA, $area, $path);
+            $areaPath = $this->factory->create(EntityType::AREA, $area, $path);
             /** @var Entity $area */
             foreach ($area->getChildren()->getArrayCopy() as $course) {
-                $this->factory->create(Entity::COURSE, $course, $areaPath);
+                $this->factory->create(EntityType::COURSE, $course, $areaPath);
             }
         }
     }

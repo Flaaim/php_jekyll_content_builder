@@ -7,7 +7,6 @@ require dirname(__DIR__, 1) . '/vendor/autoload.php';
 
 use App\Command\BuildCommand;
 use App\Service\DataReceiver\DataYamlReceiver;
-use App\Service\EntityBuilder\EntityBuilder;
 use App\Service\Factory\AreaCreator;
 use App\Service\Factory\CourseCreator;
 use App\Service\Factory\Factory;
@@ -15,8 +14,7 @@ use App\Service\Factory\PartCreator;
 use App\Service\Factory\Renderer\MdRenderer;
 use App\Service\Factory\Template\TemplateMap;
 use App\Service\Factory\Writer\Writer;
-use App\Service\JekyllEntityTreeBuilder;
-use App\Template;
+use App\Service\JekyllEntityTreeBuilderInterface;
 use Symfony\Component\Console\Application;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
@@ -45,8 +43,9 @@ $factory = new Factory([
 ]);
 
 $application->add(new BuildCommand(
-    new DataYamlReceiver(__DIR__ . '/../../frontend/_data'),
-    new JekyllEntityTreeBuilder($factory, $config['root_folder']),
+    new DataYamlReceiver(),
+    new JekyllEntityTreeBuilderInterface($factory, $config['entity_folder']),
+    $config['data_root_folder'],
 ));
 
 $application->run();
