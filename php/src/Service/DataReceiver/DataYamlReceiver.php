@@ -6,11 +6,8 @@ use Symfony\Component\Yaml\Yaml;
 
 class DataYamlReceiver
 {
-    public function __construct(private string $root)
-    {}
-    public function getData(string $name): mixed
+    public function getData(string $path): array
     {
-        $pathFile = $this->root. DIRECTORY_SEPARATOR . $name;
-        return Yaml::parse(file_get_contents($pathFile));
+        return Yaml::parse(file_get_contents($path));
     }
 }
