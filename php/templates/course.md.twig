@@ -3,27 +3,26 @@ layout: course
 title: {{ course.name }}
 data_file: "{{ part.file }}"
 description: "Ответы на курс {{ course.cipher }} {{ course.name }}. Дата актуализации ответов {{ course.updatedAt }}г. В формате Word/Pdf."
-approved: "{{ course.approved }}"
+approved: "{{ course.getApproved() }}"
 cipher: "{{ course.cipher }}"
+area: {{ area.getName() }}
 updatedAt: "{{ course.updatedAt }}"
 forWhom: "{{ course.forWhom }}"
-countQuestions:
+countQuestions: {{ course.getCountQuestions() }}
 permalink: /{{ part.id }}/{{ area.id }}/{{ course.id }}.html
 return_url: /{{ part.id }}/{{ area.id }}
 nav_exclude: true
-ticket_id: "{{ course.ticket_id }}"
+ticket_id: "{{ course.getTicketId() }}"
 format: {{ course.getFormat() }}
 custom_scripts: "assets/js/process-payment.js"
 product: "{{ product.name }}"
 price: {{ course.price }}
 questions:
-{% for question in course.questions %}
-    - id: '{{ question.id }}'
-      name: '{{ question.name }}'
+{% for question in course.getQuestions() %}
+    - name: '{{ question.name }}'
       answers:
 {% for answer in question.answers %}
         - name: '{{ answer.name }}'
-          right: '{{ answer.right }}'
 {% endfor %}
 {% endfor %}
 ---
