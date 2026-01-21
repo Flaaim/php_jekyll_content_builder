@@ -6,6 +6,7 @@ declare(strict_types=1);
 require dirname(__DIR__, 1) . '/vendor/autoload.php';
 
 use App\Command\BuildCommand;
+use App\Entity\EntityType;
 use App\Service\DataReceiver\DataYamlReceiver;
 use App\Service\Factory\AreaCreator;
 use App\Service\Factory\CourseCreator;
@@ -18,6 +19,7 @@ use App\Service\JekyllEntityTreeBuilderInterface;
 use Symfony\Component\Console\Application;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
+
 
 $application = new Application();
 $loader = new FilesystemLoader(dirname(__DIR__, 1) . '/templates');

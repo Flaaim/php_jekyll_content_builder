@@ -3,6 +3,7 @@
 namespace App\Service\Factory;
 
 use App\Entity\Entity;
+use App\Entity\EntityType;
 use App\Service\Factory\Directory\Directory;
 use App\Service\Factory\Renderer\Renderer;
 use App\Service\Factory\Writer\Writer;
@@ -14,9 +15,9 @@ class CourseCreator implements Creator
         private Writer $writer,
         private Directory $directory
     ){}
-    public function create($name, Entity $entity, string $path): string
+    public function create(EntityType $name, Entity $entity, string $path): string
     {
-        $courseContent = $this->renderer->render('course', [
+        $courseContent = $this->renderer->render($name, [
             'course' => $entity,
             'area' => $entity->getParent(),
             'part' => $entity->getParent()->getParent(),
@@ -26,8 +27,8 @@ class CourseCreator implements Creator
         return $coursePath;
     }
 
-    public function supports($name): bool
+    public function supports(EntityType $name): bool
     {
-        return $name === 'course';
+        return $name === EntityType::COURSE;
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Service\Factory;
 
 use App\Entity\Entity;
+use App\Entity\EntityType;
 use App\Service\Factory\Directory\Directory;
 use App\Service\Factory\Renderer\Renderer;
 use App\Service\Factory\Writer\Writer;
@@ -15,16 +16,16 @@ class AreaCreator implements Creator
         private Directory $directory
     ){}
 
-    public function create(string $name, Entity $entity, string $path): string
+    public function create(EntityType $name, Entity $entity, string $path): string
     {
-        $areaContent = $this->renderer->render(Entity::AREA, [Entity::AREA => $entity, Entity::PART => $entity->getParent()]);
+        $areaContent = $this->renderer->render($name, ['area' => $entity, 'part' => $entity->getParent()]);
         $areaPath = $this->directory->create($path, $entity->getId());
         $this->writer->write($areaPath, $areaContent);
         return $areaPath;
     }
 
-    public function supports(string $name): bool
+    public function supports(EntityType $name): bool
     {
-        return $name === Entity::AREA;
+        return $name === EntityType::AREA;
     }
 }
