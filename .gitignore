@@ -1,5 +1,7 @@
 vendor
-_result
-_data/*.yaml
+_result/*
+!_result
+_data/*
+!_data
 var
 .idea
