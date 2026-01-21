@@ -13,6 +13,7 @@ use App\Service\Factory\CourseCreator;
 use App\Service\Factory\Factory;
 use App\Service\Factory\PartCreator;
 use App\Service\Factory\Renderer\MdRenderer;
+use App\Service\Factory\Template\TemplateMap;
 use App\Service\Factory\Writer\Writer;
 use App\Service\JekyllEntityTreeBuilder;
 use App\Template;
@@ -26,11 +27,10 @@ $config = require __DIR__ . '/../config/config.php';
 
 $renderer = new MdRenderer(
     new Environment($loader),
-    new Template($loader,
-    [
-        'part' => 'part.md.twig',
-        'area' => 'area.md.twig',
-        'course' => 'course.md.twig',
+    new TemplateMap($loader, [
+        EntityType::PART->value => 'part.md.twig',
+        EntityType::AREA->value => 'area.md.twig',
+        EntityType::COURSE->value => 'course.md.twig',
     ]
 ));
 
