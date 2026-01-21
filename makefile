@@ -1,6 +1,6 @@
 
 build:
-	composer app build energy.yaml
+	composer app build $(file)
 
 analyze:
 	composer psalm

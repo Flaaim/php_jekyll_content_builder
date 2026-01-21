@@ -26,7 +26,7 @@ class BuildCommand extends Command
     $this
       ->setName('build')
       ->setDescription('Build a project files')
-      ->addArgument('file', InputArgument::REQUIRED, 'File to build');
+      ->addArgument('file', InputArgument::REQUIRED, 'Yaml file to build');
   }
 
   protected function execute(InputInterface $input, OutputInterface $output): int
